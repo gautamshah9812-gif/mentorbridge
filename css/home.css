@@ -1,0 +1,134 @@
+/*
+ * home.css
+ * Purpose: styles used only on the Home page.
+ */
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: clamp(660px, 44vw, 860px);
+  padding: var(--space-64) var(--gutter);
+  background-position: center bottom;
+  background-size: max(100%, 1440px) auto;
+}
+
+.hero-content {
+  display: grid;
+  gap: var(--space-24);
+  max-width: 660px;
+}
+
+.hero h1 {
+  font-size: var(--size-display);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.hero .lead-text {
+  max-width: 520px;
+}
+
+/* ---------- Support cards ---------- */
+.support-section {
+  background-color: var(--bg-surface);
+}
+
+.support-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-24);
+}
+
+.support-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-16);
+  padding: var(--space-32);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+
+.support-card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-4px);
+}
+
+.support-card .icon {
+  width: 32px;
+  height: 32px;
+  color: var(--text-brand);
+}
+
+.support-career {
+  background-color: var(--bg-warm);
+}
+
+.support-university {
+  background-color: var(--bg-tint);
+}
+
+.support-settling {
+  background-color: var(--bg-subtle);
+}
+
+/* ---------- Volunteer call to action ---------- */
+.volunteer-section {
+  padding: 0 var(--gutter) var(--space-96);
+}
+
+.volunteer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-32);
+  padding: var(--space-64);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-warm);
+}
+
+.volunteer-text {
+  display: grid;
+  gap: var(--space-12);
+  max-width: 660px;
+}
+
+.volunteer-card .button {
+  flex: none;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  /* The artwork sits below the text, with space always kept for it. */
+  .hero {
+    min-height: 0;
+    padding-top: var(--space-40);
+    padding-bottom: calc(max(38vw, 306px) + 24px);
+    background-position: 56.5% 100%;
+    background-size: max(100%, 806px) auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .support-list {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+
+  .support-card {
+    padding: var(--space-24);
+  }
+
+  .featured-grid .mentor-card:nth-child(n + 3) {
+    display: none;
+  }
+
+  .volunteer-section {
+    padding-bottom: var(--space-48);
+  }
+
+  .volunteer-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-32) var(--space-24);
+  }
+}
