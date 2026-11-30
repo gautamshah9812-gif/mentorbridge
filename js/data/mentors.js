@@ -1,0 +1,25 @@
+/*
+ * mentors.js (data)
+ * Purpose: sample mentor profiles used by several pages. Every mentor is fictional.
+ */
+window.MentorBridge = window.MentorBridge || {};
+
+MentorBridge.mentors = [
+  { id: 'amara', name: 'Amara Okafor', photo: 'images/mentors/amara.svg', field: 'Technology', role: 'Software engineer', city: 'Manchester', university: 'University of Manchester', languages: ['English', 'Igbo'], experience: 6, skills: ['Coding interviews', 'Graduate schemes', 'CV reviews'], bio: 'I moved to the UK for my degree and know how confusing graduate applications can be. I help students plan, practise and build confidence.' },
+  { id: 'daniel', name: 'Daniel Whitmore', photo: 'images/mentors/daniel.svg', field: 'Business', role: 'Finance analyst', city: 'London', university: 'University of Leeds', languages: ['English', 'French'], experience: 8, skills: ['Finance careers', 'Interview practice', 'Networking'], bio: 'I enjoy helping students understand finance roles and tell a clear story about their experience.' },
+  { id: 'priya', name: 'Priya Nair', photo: 'images/mentors/priya.svg', field: 'Technology', role: 'Data scientist', city: 'Birmingham', university: 'University of Birmingham', languages: ['English', 'Hindi'], experience: 5, skills: ['Data portfolios', 'Python', 'Placements'], bio: 'My own placement shaped my career. I can help you choose projects and explain your work clearly.' },
+  { id: 'omar', name: 'Omar Haddad', photo: 'images/mentors/omar.svg', field: 'Engineering', role: 'Civil engineer', city: 'Leeds', university: 'University of Leeds', languages: ['English', 'Arabic'], experience: 9, skills: ['Engineering roles', 'Site experience', 'Study planning'], bio: 'I help engineering students connect what they study with the work they want to do.' },
+  { id: 'meilin', name: 'Mei Lin Chen', photo: 'images/mentors/meilin.svg', field: 'Business', role: 'Marketing manager', city: 'London', university: 'University of Glasgow', languages: ['English', 'Mandarin'], experience: 7, skills: ['Marketing roles', 'Personal brand', 'Presentations'], bio: 'I support students who want to communicate with confidence and explore marketing careers.' },
+  { id: 'sofia', name: 'Sofia Marques', photo: 'images/mentors/sofia.svg', field: 'Health', role: 'Public health officer', city: 'Bristol', university: 'University of Bristol', languages: ['English', 'Portuguese'], experience: 6, skills: ['Health careers', 'Research skills', 'Applications'], bio: 'I can help you explore public health and make sense of research and application processes.' },
+  { id: 'tomasz', name: 'Tomasz Zielinski', photo: 'images/mentors/tomasz.svg', field: 'Law', role: 'Legal adviser', city: 'Edinburgh', university: 'University of Edinburgh', languages: ['English', 'Polish'], experience: 10, skills: ['Law careers', 'Writing skills', 'Interviews'], bio: 'I help students explore legal careers, improve their writing and prepare for interviews.' },
+  { id: 'aisha', name: 'Aisha Rahman', photo: 'images/mentors/aisha.svg', field: 'Health', role: 'Pharmacist', city: 'Belfast', university: 'Ulster University', languages: ['English', 'Bengali'], experience: 5, skills: ['Pharmacy roles', 'Work experience', 'Wellbeing'], bio: 'I offer friendly support with professional skills and balancing study with everyday life.' },
+  { id: 'kwame', name: 'Kwame Mensah', photo: 'images/mentors/kwame.svg', field: 'Business', role: 'Project manager', city: 'Glasgow', university: 'University of Glasgow', languages: ['English', 'Twi'], experience: 11, skills: ['Leadership', 'Project skills', 'Career planning'], bio: 'I help students spot the leadership skills they already have and plan their next step.' },
+  { id: 'elena', name: 'Elena Petrova', photo: 'images/mentors/elena.svg', field: 'Creative', role: 'UX designer', city: 'Cardiff', university: 'Cardiff University', languages: ['English', 'Bulgarian'], experience: 6, skills: ['Design portfolios', 'User research', 'Feedback'], bio: 'Bring your early ideas. I enjoy giving clear feedback and helping students build portfolios.' },
+  { id: 'arjun', name: 'Arjun Shrestha', photo: 'images/mentors/arjun.svg', field: 'Technology', role: 'Security analyst', city: 'Belfast', university: 'Ulster University', languages: ['English', 'Nepali'], experience: 4, skills: ['Cyber security', 'Certifications', 'First jobs'], bio: 'I recently went from student to security analyst and can share what helped me get started.' },
+  { id: 'grace', name: 'Grace Nguyen', photo: 'images/mentors/grace.svg', field: 'Education', role: 'Lecturer', city: 'Sheffield', university: 'University of Sheffield', languages: ['English', 'Vietnamese'], experience: 12, skills: ['Academic writing', 'Further study', 'Confidence'], bio: 'I help students settle into UK study, improve academic writing and explore further study.' }
+];
+
+/* Finds one mentor by id. Returns undefined if there is no match. */
+MentorBridge.findMentor = function (id) {
+  return MentorBridge.mentors.find((mentor) => mentor.id === id);
+};
