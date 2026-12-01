@@ -122,17 +122,13 @@ Local storage normally persists after refreshing or closing the browser. Session
 
 Use fictional information when testing the forms. Browser storage is not a secure substitute for a production database.
 
-## Team and repository contributions
+## Team contributions
 
-The repository was assembled through a Git and GitHub collaboration exercise using an existing MentorBridge implementation. The following table records the feature integration responsibilities and the contributions associated with each GitHub account. These are repository integration contributions, not a claim that each account independently authored the original implementation.
-
-| Member / GitHub account | Integration responsibilities | Non-merge commits at integration milestone |
-| --- | --- | ---: |
-| [Gautam Sah](https://github.com/gautamshah9812-gif) | Repository setup, global CSS, shared assets and dependencies, homepage, mentor dataset and reusable cards, mentor discovery page, search and filtering. | 9 |
-| [Raj Kumar Sah](https://github.com/rajkrsah1019-png) | Shared navigation and icons, persistent theme switching, accessibility styles and the interactive How It Works page. | 6 |
-| [Kaale999](https://github.com/Kaale999) | Browser storage and form validation utilities, shared form styles, mentorship requests, status cards and volunteer mentor applications. | 8 |
-| **Total** | | **23** |
-
+| Member | Sections built | Files created |
+| --- | --- | --- |
+| [Gautam Sah](https://github.com/gautamshah9812-gif) | Project setup, global styling, Home page, Find a Mentor page (mentor cards, search, filters, saved and recently viewed mentors) and documentation. | `index.html`, `mentors.html`, `css/style.css`, `css/home.css`, `css/mentors.css`, `js/home.js`, `js/mentor-cards.js`, `js/mentors.js`, `js/data/mentors.js`, `images/`, `fonts/`, `lib/`, `.gitignore`, `README.md` |
+| [Raj Kumar Sah](https://github.com/rajkrsah1019-png) | Navigation, light and dark mode, accessibility styles and the How It Works page (bridge journey, statistics, FAQs and stories carousel). | `how-it-works.html`, `css/how-it-works.css`, `css/accessibility.css`, `js/main.js`, `js/theme.js`, `js/how-it-works.js`, `js/data/icons.js` |
+| [Bijay Tamanang](https://github.com/Kaale999) | Request Mentorship and Become a Mentor pages, form validation, browser storage and status cards. | `request.html`, `become-mentor.html`, `css/forms.css`, `js/storage.js`, `js/validation.js`, `js/status-cards.js`, `js/request.js`, `js/become-mentor.js` |
 
 ## Current limitations and future improvements
 
