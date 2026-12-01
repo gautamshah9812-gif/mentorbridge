@@ -1,0 +1,322 @@
+/*
+ * forms.css
+ * Purpose: the request and application forms, their error and success
+ * messages, and the status panels.
+ */
+
+/* ---------- Layout ---------- */
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  align-items: start;
+  gap: var(--space-32);
+  padding-top: var(--space-48);
+}
+
+.form-card {
+  padding: var(--space-40);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+}
+
+.form-intro {
+  margin-block: var(--space-8) var(--space-32);
+  color: var(--text-secondary);
+}
+
+/* ---------- Fields ---------- */
+.form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-field > label {
+  font-weight: 600;
+}
+
+.optional-label,
+.field-hint {
+  color: var(--text-secondary);
+  font-size: var(--size-small);
+  font-weight: 500;
+}
+
+textarea.form-control {
+  min-height: 128px;
+  resize: vertical;
+}
+
+.form-control:focus {
+  border-color: var(--border-focus);
+}
+
+.field-check {
+  color: var(--status-success);
+  vertical-align: -4px;
+}
+
+.form-field:not(.is-valid) .field-check {
+  display: none;
+}
+
+.form-field.is-valid .form-control {
+  border: 2px solid var(--status-success);
+}
+
+.form-field.has-error .form-control {
+  border: 2px solid var(--status-error);
+}
+
+.field-hint {
+  overflow-wrap: anywhere;
+}
+
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  color: var(--status-error);
+  font-size: var(--size-small);
+  font-weight: 700;
+}
+
+.character-count.is-over-limit {
+  color: var(--status-error);
+  font-weight: 700;
+}
+
+.form-field > .consent-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 44px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.consent-box {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--action-primary);
+}
+
+.has-error .consent-box {
+  outline: 2px solid var(--status-error);
+  outline-offset: 2px;
+}
+
+.has-error .consent-box:focus-visible {
+  outline: 3px solid var(--border-focus);
+}
+
+/* ---------- Messages ---------- */
+.error-summary,
+.success-message {
+  display: flex;
+  gap: var(--space-12);
+  margin-bottom: var(--space-32);
+  padding: var(--space-24);
+  border: 2px solid currentColor;
+  border-radius: var(--radius-md);
+}
+
+.error-summary h3,
+.success-message h3 {
+  margin-bottom: var(--space-8);
+  font-size: var(--size-h4);
+}
+
+.error-summary {
+  background-color: var(--status-error-bg);
+  color: var(--status-error);
+}
+
+.error-link {
+  display: inline-block;
+  padding-block: var(--space-4);
+  color: inherit;
+  font-weight: 600;
+}
+
+.success-message {
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.success-message p {
+  margin-bottom: var(--space-8);
+  color: var(--text-primary);
+}
+
+/* ---------- Status panel ---------- */
+.status-panel {
+  min-width: 0;
+  padding: var(--space-32);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-tint);
+}
+
+.status-panel > h2 {
+  margin-bottom: var(--space-24);
+  font-size: var(--size-h3);
+}
+
+.status-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-12);
+}
+
+.status-empty h3,
+.status-title {
+  font-size: var(--size-h4);
+  overflow-wrap: anywhere;
+}
+
+.status-list {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.status-card {
+  min-width: 0;
+  padding: var(--space-20);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  transition: border-color 0.4s ease-out;
+}
+
+.status-card.is-complete {
+  border-color: var(--status-success);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 32px;
+  margin-bottom: var(--space-12);
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-full);
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending);
+  font-size: var(--size-small);
+  font-weight: 700;
+}
+
+.status-badge .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.is-complete .status-badge {
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
+  animation: badge-pop 0.4s ease-out;
+}
+
+@keyframes badge-pop {
+  from {
+    transform: scale(0.8);
+  }
+
+  60% {
+    transform: scale(1.08);
+  }
+}
+
+.status-summary,
+.status-date {
+  color: var(--text-secondary);
+}
+
+.status-date {
+  font-size: var(--size-small);
+}
+
+.status-result {
+  margin-top: var(--space-12);
+  color: var(--status-success);
+  font-weight: 600;
+}
+
+.status-details {
+  margin-block: var(--space-8);
+}
+
+.status-details summary {
+  min-height: 44px;
+  padding-block: var(--space-12);
+  color: var(--text-brand);
+  font-weight: 600;
+}
+
+.status-details dt {
+  font-size: var(--size-small);
+  font-weight: 700;
+}
+
+.status-details dd {
+  margin-bottom: var(--space-12);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.status-actions {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.status-actions .button {
+  padding-inline: var(--space-12);
+}
+
+.confirm-title {
+  font-weight: 700;
+}
+
+.confirm-text {
+  margin-bottom: var(--space-12);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1000px) {
+  .form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .form-layout {
+    padding-top: var(--space-32);
+  }
+
+  .form-card,
+  .status-panel {
+    padding: var(--space-24);
+  }
+
+  .form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-fields .button,
+  .status-empty .button {
+    width: 100%;
+  }
+}
