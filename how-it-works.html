@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works | MentorBridge</title>
+  <meta name="description" content="See how mentoring works in four steps and find answers to common student questions.">
+  <link rel="icon" href="images/favicon.ico" sizes="48x48">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/how-it-works.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="main-bar">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40">MentorBridge</a>
+      <button class="icon-button menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-open-icon" data-icon="menu"></span>
+        <span class="menu-close-icon" data-icon="close"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="mentors.html">Find a Mentor</a></li>
+          <li><a class="nav-link" href="how-it-works.html" aria-current="page">How It Works</a></li>
+          <li><a class="nav-link" href="request.html">Request Mentorship</a></li>
+          <li><a class="nav-link" href="become-mentor.html">Become a Mentor</a></li>
+        </ul>
+      </nav>
+      <button class="icon-button theme-button" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span class="theme-moon" data-icon="moon"></span>
+        <span class="theme-sun" data-icon="sun"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-banner">
+      <h1>How mentorship works</h1>
+      <p class="lead-text">Build your bridge, one step at a time.</p>
+    </section>
+
+    <section class="section journey-section" aria-labelledby="journey-title">
+      <h2 class="visually-hidden" id="journey-title">Your four steps</h2>
+      <div class="journey">
+        <div class="bridge-scene" aria-hidden="true">
+          <div class="bridge-water"></div>
+          <div class="bridge" id="bridge" data-step="1">
+            <div class="bridge-span"></div>
+            <div class="bridge-span"></div>
+            <div class="bridge-span"></div>
+            <div class="bridge-span"></div>
+            <div class="traveller"></div>
+          </div>
+        </div>
+
+        <div class="journey-content">
+          <p class="journey-status" id="journey-status" aria-live="polite" aria-atomic="true">Four steps</p>
+          <div class="progress-track" id="journey-progress" role="progressbar" aria-label="Your progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Step 1 of 4">
+            <div class="progress-fill"></div>
+          </div>
+          <ol class="stage-list">
+            <li class="stage" data-title="Discover">
+              <div class="stage-content">
+                <span data-icon="search"></span>
+                <h3>Discover</h3>
+                <p>Search by field, university or language.</p>
+              </div>
+              <p class="stage-placeholder" hidden>Step 1</p>
+            </li>
+            <li class="stage" data-title="Connect">
+              <div class="stage-content">
+                <span data-icon="message"></span>
+                <h3>Connect</h3>
+                <p>Send a request that explains your goal.</p>
+              </div>
+              <p class="stage-placeholder" hidden>Step 2</p>
+            </li>
+            <li class="stage" data-title="Meet">
+              <div class="stage-content">
+                <span data-icon="calendar"></span>
+                <h3>Meet</h3>
+                <p>Choose a time and plan what to discuss.</p>
+              </div>
+              <p class="stage-placeholder" hidden>Step 3</p>
+            </li>
+            <li class="stage" data-title="Grow">
+              <div class="stage-content">
+                <span data-icon="growth"></span>
+                <h3>Grow</h3>
+                <p>Use the advice and review your progress.</p>
+              </div>
+              <p class="stage-placeholder" hidden>Step 4</p>
+            </li>
+          </ol>
+          <div class="button-row" id="journey-controls" hidden>
+            <button class="button button-primary" id="next-step" type="button"><span id="next-label">Next: Connect</span> <span data-icon="arrow-right"></span></button>
+            <a class="button button-primary" id="journey-finish" href="mentors.html" hidden>Find a mentor <span data-icon="arrow-right"></span></a>
+            <button class="button button-secondary" id="previous-step" type="button" hidden>Back</button>
+            <button class="button" id="restart-journey" type="button" hidden>Restart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="statistics" id="statistics" aria-label="MentorBridge in numbers">
+      <ul class="statistics-list">
+        <li><span class="statistic-number" data-statistic="mentors">12</span> sample mentors</li>
+        <li><span class="statistic-number" data-statistic="fields">7</span> career fields</li>
+        <li><span class="statistic-number" data-statistic="languages">13</span> languages spoken</li>
+      </ul>
+    </section>
+
+    <section class="section faq-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions students often ask</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3><button class="faq-question" id="question-1" type="button" aria-expanded="true" aria-controls="answer-1">Is MentorBridge free? <span data-icon="chevron-down"></span></button></h3>
+          <div class="faq-answer" id="answer-1"><p>Yes. In our concept, every mentor is a volunteer and students never pay.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" id="question-2" type="button" aria-expanded="true" aria-controls="answer-2">What can a mentor help me with? <span data-icon="chevron-down"></span></button></h3>
+          <div class="faq-answer" id="answer-2"><p>Mentors can share advice on university life, CVs, interviews, placements and career choices.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" id="question-3" type="button" aria-expanded="true" aria-controls="answer-3">Can I work while I study? <span data-icon="chevron-down"></span></button></h3>
+          <div class="faq-answer" id="answer-3"><p>It depends on your visa conditions. <a href="https://www.gov.uk/student-visa">Check GOV.UK</a> or ask your university’s international student team. Mentors cannot give immigration advice.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" id="question-4" type="button" aria-expanded="true" aria-controls="answer-4">Can I stay in the UK after I graduate? <span data-icon="chevron-down"></span></button></h3>
+          <div class="faq-answer" id="answer-4"><p><a href="https://www.gov.uk/graduate-visa">Check the current visa options on GOV.UK</a> and speak to your university’s international student team.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" id="question-5" type="button" aria-expanded="true" aria-controls="answer-5">How can I find a placement? <span data-icon="chevron-down"></span></button></h3>
+          <div class="faq-answer" id="answer-5"><p>Start with your university careers service. A mentor can help you plan applications and practise interviews.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" id="question-6" type="button" aria-expanded="true" aria-controls="answer-6">What happens after I send a request? <span data-icon="chevron-down"></span></button></h3>
+          <div class="faq-answer" id="answer-6"><p>It appears in My Requests as Pending. In this demo, you can simulate the mentor’s response.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stories-section" aria-labelledby="stories-title">
+      <div class="section-heading">
+        <h2 id="stories-title">What good mentoring can feel like</h2>
+      </div>
+      <div class="story-carousel" role="group" aria-labelledby="stories-title">
+        <div class="story-slides">
+          <figure class="story-slide">
+            <p class="story-label">Sample story 1 of 3</p>
+            <blockquote class="story-quote">My mentor helped me turn coursework into project examples I could talk about. I felt much more ready for interviews.</blockquote>
+            <figcaption class="story-author">Sample student, MSc Data Science</figcaption>
+          </figure>
+          <figure class="story-slide">
+            <p class="story-label">Sample story 2 of 3</p>
+            <blockquote class="story-quote">I did not know how placement applications worked here. We made a simple weekly plan and I stuck to it.</blockquote>
+            <figcaption class="story-author">Sample student, BSc Business</figcaption>
+          </figure>
+          <figure class="story-slide">
+            <p class="story-label">Sample story 3 of 3</p>
+            <blockquote class="story-quote">Talking to someone who had also moved here for university made my first term feel far less lonely.</blockquote>
+            <figcaption class="story-author">Sample student, BEng Civil Engineering</figcaption>
+          </figure>
+        </div>
+        <div class="story-controls" id="story-controls" hidden>
+          <div class="story-dots">
+            <button class="story-dot" type="button" aria-label="Show story 1"></button>
+            <button class="story-dot" type="button" aria-label="Show story 2"></button>
+            <button class="story-dot" type="button" aria-label="Show story 3"></button>
+          </div>
+          <div class="story-arrows">
+            <button class="icon-button" id="previous-story" type="button" aria-label="Previous story"><span data-icon="arrow-left"></span></button>
+            <button class="icon-button" id="next-story" type="button" aria-label="Next story"><span data-icon="arrow-right"></span></button>
+          </div>
+        </div>
+        <p class="visually-hidden" id="story-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40">MentorBridge</a>
+        <p class="footer-tagline">Learn from Experience. Grow with Guidance.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h2 class="footer-heading">Students</h2>
+          <ul>
+            <li><a class="footer-link" href="mentors.html">Find a Mentor</a></li>
+            <li><a class="footer-link" href="how-it-works.html">How It Works</a></li>
+            <li><a class="footer-link" href="request.html">Request Mentorship</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Volunteers</h2>
+          <ul>
+            <li><a class="footer-link" href="become-mentor.html">Become a Mentor</a></li>
+            <li><a class="footer-link" href="index.html">Home</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="lib/jquery-3.7.1.min.js"></script>
+  <script src="js/data/icons.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/data/mentors.js"></script>
+  <script src="js/how-it-works.js"></script>
+</body>
+</html>

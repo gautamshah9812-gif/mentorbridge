@@ -1,0 +1,455 @@
+/*
+ * how-it-works.css
+ * Purpose: the animated bridge, statistics, questions and student stories.
+ */
+
+/* ---------- Journey panel ---------- */
+.journey {
+  overflow: clip;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+}
+
+/* Without JavaScript, all four stages are shown as a plain list. */
+html:not(.js) .bridge-scene,
+html:not(.js) .journey-status,
+html:not(.js) .progress-track {
+  display: none;
+}
+
+.journey-content {
+  display: grid;
+  gap: var(--space-24);
+  padding: var(--space-32) var(--space-48) var(--space-40);
+}
+
+.journey-status {
+  color: var(--text-brand);
+  font-weight: 600;
+}
+
+/* ---------- Bridge scene ---------- */
+.bridge-scene {
+  --bridge-margin: 40px;
+  position: relative;
+  padding-block: var(--bridge-margin);
+  overflow: hidden;
+  background-color: var(--illo-sky);
+}
+
+/* The water always meets the bridge legs. 1.333% matches the artwork. */
+.bridge-water {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0;
+  padding-bottom: calc(var(--bridge-margin) + 1.333%);
+  background-color: var(--illo-water);
+}
+
+.bridge {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 92%;
+  margin-inline: auto;
+  color: var(--illo-bridge);
+}
+
+.bridge-span {
+  position: relative;
+  aspect-ratio: 276 / 176;
+}
+
+.span-built,
+.span-empty {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Each new span is revealed from left to right. */
+.span-built {
+  clip-path: inset(-10px 100% -10px 0);
+  transition: clip-path 0.9s ease-in-out;
+}
+
+.bridge-span.is-built .span-built {
+  clip-path: inset(-10px 0 -10px 0);
+}
+
+.span-hangers {
+  opacity: 0.6;
+  stroke-width: 1.5;
+}
+
+.span-cable {
+  stroke-width: 4;
+}
+
+.span-solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+.span-empty {
+  opacity: 0.5;
+  stroke-dasharray: 8 10;
+  stroke-width: 3;
+  transition: opacity 0.5s ease-out;
+}
+
+.bridge-span.is-built .span-empty {
+  opacity: 0;
+}
+
+/* ---------- Traveller ---------- */
+.traveller {
+  position: absolute;
+  bottom: 25%;
+  left: 12.5%;
+  width: 2.54%;
+  transform: translateX(-50%);
+  transition: left 0.9s ease-in-out 0.25s;
+}
+
+.bridge[data-step="2"] .traveller {
+  left: 37.5%;
+}
+
+.bridge[data-step="3"] .traveller {
+  left: 62.5%;
+}
+
+.bridge[data-step="4"] .traveller {
+  left: 87.5%;
+}
+
+.traveller svg {
+  display: block;
+  width: 100%;
+}
+
+.traveller.is-walking svg {
+  animation: walk 0.3s ease-in-out 4;
+}
+
+.traveller-dark {
+  fill: currentColor;
+}
+
+.traveller-coat {
+  fill: var(--illo-sun);
+}
+
+.traveller-legs {
+  stroke: currentColor;
+  stroke-width: 6;
+}
+
+@keyframes walk {
+  50% {
+    transform: translateY(-8%) rotate(4deg);
+  }
+}
+
+/* ---------- Progress bar ---------- */
+.progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-tint);
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--action-primary);
+}
+
+/* ---------- Stages ---------- */
+.stage-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-16);
+}
+
+.stage {
+  min-height: 196px;
+  padding: var(--space-20);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  transition: background-color 0.4s ease-out, border-color 0.4s ease-out;
+}
+
+.stage.is-current {
+  border-color: var(--action-accent);
+  background-color: var(--bg-warm);
+}
+
+.stage.is-locked {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--border-default);
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.stage-content .icon {
+  width: 28px;
+  height: 28px;
+  color: var(--text-brand);
+}
+
+.stage-content h3 {
+  margin-block: var(--space-8);
+}
+
+/* ---------- Statistics ---------- */
+.statistics {
+  padding: var(--space-40) var(--gutter);
+  background-color: var(--bg-warm);
+}
+
+.statistics-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-24);
+  font-size: var(--size-body-large);
+}
+
+.statistic-number {
+  display: block;
+  font-size: var(--size-h1);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* ---------- Questions ---------- */
+.faq-section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  gap: var(--space-40);
+}
+
+.faq-list {
+  display: grid;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.faq-item {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+}
+
+.faq-item h3 {
+  font-size: var(--size-h4);
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-16) var(--space-24);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 0.2s ease-out;
+}
+
+.faq-question:hover {
+  background-color: var(--bg-subtle);
+}
+
+.faq-question .icon {
+  color: var(--text-brand);
+  transition: transform 0.3s ease-out;
+}
+
+.faq-question[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.faq-answer p {
+  padding: var(--space-4) var(--space-24) var(--space-24);
+}
+
+/* ---------- Student stories ---------- */
+.stories-section {
+  padding-top: 0;
+}
+
+.story-carousel {
+  display: grid;
+  gap: var(--space-24);
+  padding: var(--space-64);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-inverse);
+  color: var(--text-inverse);
+}
+
+.story-slides {
+  display: grid;
+  gap: var(--space-40);
+  overflow: hidden;
+}
+
+/* Slides share one grid cell, so the height does not jump. */
+.js .story-slide {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out, visibility 0.4s;
+}
+
+.js .story-slide.is-before {
+  transform: translateX(-40px);
+}
+
+.js .story-slide.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.story-label,
+.story-author {
+  color: var(--text-inverse-muted);
+  font-size: var(--size-small);
+  font-weight: 600;
+}
+
+.story-quote {
+  margin: var(--space-24) 0;
+  font-size: var(--size-h2);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+}
+
+.story-author {
+  font-size: var(--size-body);
+}
+
+.story-controls,
+.story-dots,
+.story-arrows {
+  display: flex;
+  align-items: center;
+}
+
+.story-controls {
+  justify-content: space-between;
+}
+
+.story-arrows {
+  gap: var(--space-12);
+  color: var(--text-primary);
+}
+
+.story-dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+}
+
+.story-dot::before {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--text-inverse);
+  border-radius: var(--radius-full);
+  content: "";
+  transition: width 0.3s ease-out, background-color 0.3s ease-out;
+}
+
+.story-dot[aria-current="true"]::before {
+  width: 24px;
+  background-color: var(--text-inverse);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1000px) {
+  .stage-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stage {
+    min-height: 160px;
+  }
+
+  .faq-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-24);
+  }
+}
+
+@media (max-width: 760px) {
+  .bridge-scene {
+    --bridge-margin: 24px;
+  }
+
+  /* Keeps the bridge in view while the stages are used. */
+  .js .bridge-scene {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+  }
+
+  .journey .button {
+    scroll-margin-top: 200px;
+  }
+
+  .traveller {
+    width: 4.5%;
+  }
+
+  .journey-content {
+    padding: var(--space-24);
+  }
+
+  .stage-list {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    min-height: 0;
+  }
+
+  .stage.is-locked {
+    display: none;
+  }
+
+  .statistics-list {
+    grid-template-columns: 1fr;
+  }
+
+  .story-carousel {
+    padding: var(--space-24);
+  }
+
+  .story-quote {
+    font-size: var(--size-h3);
+  }
+}
