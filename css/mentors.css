@@ -1,0 +1,429 @@
+/*
+ * mentors.css
+ * Purpose: the mentor gallery: filters, flip cards, profile pop-up and
+ * saved mentors. The Home page also uses the cards and the pop-up.
+ */
+
+/* ---------- Filters ---------- */
+.directory-section {
+  padding-top: var(--space-48);
+}
+
+.filter-panel {
+  display: grid;
+  gap: var(--space-24);
+  padding: var(--space-24);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+}
+
+.filter-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-24);
+}
+
+.filter-field {
+  display: grid;
+  align-content: end;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.filter-field label {
+  font-weight: 600;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: var(--space-8) var(--space-20);
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  font-weight: 600;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.filter-chip:hover {
+  background-color: var(--bg-tint);
+}
+
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--action-primary);
+  background-color: var(--action-primary);
+  color: var(--action-on-primary);
+}
+
+.filter-chip[aria-pressed="false"] .icon-slot {
+  display: none;
+}
+
+/* ---------- Results ---------- */
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: 48px;
+  margin-block: var(--space-32) var(--space-20);
+}
+
+.result-count {
+  font-size: var(--size-h3);
+  font-weight: 700;
+}
+
+.no-results {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+  padding: var(--space-64) var(--space-24);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-subtle);
+  text-align: center;
+}
+
+.no-results > .icon-slot .icon {
+  width: 40px;
+  height: 40px;
+  color: var(--text-brand);
+}
+
+/* ---------- Flip cards ---------- */
+.mentor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr));
+  gap: var(--space-24);
+}
+
+.mentor-card {
+  perspective: 1200px;
+}
+
+/* Both sides share one grid cell, so the card fits whichever is taller. */
+.mentor-card-inner {
+  display: grid;
+  height: 100%;
+  min-height: 448px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mentor-card.is-flipped .mentor-card-inner {
+  transform: rotateY(180deg);
+}
+
+.mentor-card-front,
+.mentor-card-back {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  backface-visibility: hidden;
+}
+
+.mentor-card-front {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease-out;
+}
+
+.mentor-card-front:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.mentor-card-back {
+  gap: var(--space-12);
+  padding: var(--space-20);
+  border: 2px solid var(--border-brand);
+  background-color: var(--bg-subtle);
+  transform: rotateY(180deg);
+}
+
+.mentor-photo-area {
+  flex: none;
+  height: 216px;
+  overflow: hidden;
+  background-color: var(--illo-sky);
+}
+
+.mentor-photo {
+  width: 100%;
+  height: calc(100% + 48px);
+  margin-top: -24px;
+  object-fit: cover;
+  transition: transform 0.5s ease-out;
+}
+
+.mentor-card-front:hover .mentor-photo {
+  transform: scale(1.05);
+}
+
+.save-button {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+}
+
+.save-button[aria-pressed="true"] {
+  color: var(--status-error);
+}
+
+.save-button[aria-pressed="true"] .icon {
+  fill: currentColor;
+}
+
+.mentor-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-20);
+}
+
+.mentor-role {
+  margin-top: -8px;
+  color: var(--text-secondary);
+}
+
+.flip-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--text-brand);
+  font-weight: 700;
+}
+
+.flip-button .icon {
+  transition: transform 0.2s ease-out;
+}
+
+.mentor-card-front:hover .flip-button .icon {
+  transform: translateX(4px);
+}
+
+.mentor-back-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.mentor-back-heading h3 {
+  font-size: var(--size-h4);
+}
+
+.mentor-skills-title {
+  font-size: var(--size-small);
+  font-weight: 700;
+}
+
+.mentor-actions {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: auto;
+}
+
+.mentor-actions .button {
+  padding-inline: var(--space-12);
+}
+
+.detail-list {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.detail-item .icon {
+  margin-top: 0.15em;
+  color: var(--text-brand);
+}
+
+/* ---------- Saved and recently viewed ---------- */
+.people-panels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-24);
+  margin-top: var(--space-64);
+}
+
+.people-panel {
+  min-width: 0;
+  padding: var(--space-32);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-subtle);
+}
+
+.people-panel h2 {
+  margin-bottom: var(--space-16);
+  font-size: var(--size-h3);
+}
+
+.people-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+}
+
+.person-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 56px;
+  padding: var(--space-4) var(--space-12) var(--space-4) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 0.2s ease-out;
+}
+
+.person-button:hover {
+  background-color: var(--bg-surface);
+}
+
+.person-photo {
+  border-radius: var(--radius-full);
+}
+
+.people-empty {
+  color: var(--text-secondary);
+}
+
+/* ---------- Profile pop-up ---------- */
+.profile-dialog {
+  width: min(800px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  padding: var(--space-40);
+  overflow: auto;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-dialog);
+  color: var(--text-primary);
+}
+
+.profile-dialog[open] {
+  display: grid;
+  gap: var(--space-32);
+  animation: profile-appear 0.3s ease-out;
+}
+
+.profile-dialog::backdrop {
+  background-color: rgba(8, 47, 49, 0.7);
+}
+
+@keyframes profile-appear {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+
+.profile-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.profile-photo {
+  border-radius: var(--radius-lg);
+}
+
+.profile-title {
+  min-width: 0;
+}
+
+.profile-title h2:focus {
+  outline: none;
+}
+
+.profile-header .profile-close {
+  align-self: start;
+  background-color: var(--bg-tint);
+}
+
+.profile-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-32);
+}
+
+.profile-columns h3 {
+  margin-bottom: var(--space-12);
+  font-size: var(--size-h4);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 760px) {
+  .filter-fields,
+  .people-panels,
+  .profile-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .people-panels {
+    margin-top: var(--space-40);
+  }
+
+  .people-panel {
+    padding: var(--space-24);
+  }
+
+  .mentor-photo-area {
+    height: 264px;
+  }
+
+  .profile-dialog {
+    padding: var(--space-24);
+  }
+
+  .profile-dialog[open],
+  .profile-columns {
+    gap: var(--space-24);
+  }
+
+  .profile-header {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-16);
+  }
+
+  .profile-photo {
+    width: 96px;
+    height: 96px;
+  }
+
+  .profile-title {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
