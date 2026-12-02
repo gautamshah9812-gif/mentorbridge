@@ -128,7 +128,7 @@ Use fictional information when testing the forms. Browser storage is not a secur
 | --- | --- | --- |
 | [Gautam Sah](https://github.com/gautamshah9812-gif) | Project setup, global styling, Home page, Find a Mentor page (mentor cards, search, filters, saved and recently viewed mentors) and documentation. | `index.html`, `mentors.html`, `css/style.css`, `css/home.css`, `css/mentors.css`, `js/home.js`, `js/mentor-cards.js`, `js/mentors.js`, `js/data/mentors.js`, `images/`, `fonts/`, `lib/`, `.gitignore`, `README.md` |
 | [Raj Kumar Sah](https://github.com/rajkrsah1019-png) | Navigation, light and dark mode, accessibility styles and the How It Works page (bridge journey, statistics, FAQs and stories carousel). | `how-it-works.html`, `css/how-it-works.css`, `css/accessibility.css`, `js/main.js`, `js/theme.js`, `js/how-it-works.js`, `js/data/icons.js` |
-| [Bijay Tamanang](https://github.com/Kaale999) | Request Mentorship and Become a Mentor pages, form validation, browser storage and status cards. | `request.html`, `become-mentor.html`, `css/forms.css`, `js/storage.js`, `js/validation.js`, `js/status-cards.js`, `js/request.js`, `js/become-mentor.js` |
+| [Bijay Tamang](https://github.com/Kaale999) | Request Mentorship and Become a Mentor pages, form validation, browser storage and status cards. | `request.html`, `become-mentor.html`, `css/forms.css`, `js/storage.js`, `js/validation.js`, `js/status-cards.js`, `js/request.js`, `js/become-mentor.js` |
 
 ## Current limitations and future improvements
 
