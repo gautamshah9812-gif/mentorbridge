@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a Mentor | MentorBridge</title>
+  <meta name="description" content="Search volunteer mentors by name, skill, field, university and language.">
+  <link rel="icon" href="images/favicon.ico" sizes="48x48">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mentors.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="main-bar">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40">MentorBridge</a>
+      <button class="icon-button menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-open-icon" data-icon="menu"></span>
+        <span class="menu-close-icon" data-icon="close"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="mentors.html" aria-current="page">Find a Mentor</a></li>
+          <li><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+          <li><a class="nav-link" href="request.html">Request Mentorship</a></li>
+          <li><a class="nav-link" href="become-mentor.html">Become a Mentor</a></li>
+        </ul>
+      </nav>
+      <button class="icon-button theme-button" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span class="theme-moon" data-icon="moon"></span>
+        <span class="theme-sun" data-icon="sun"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-banner">
+      <h1>Find your mentor</h1>
+      <p class="lead-text">Explore their skills and choose someone who understands your goals.</p>
+    </section>
+
+    <section class="section directory-section" aria-labelledby="directory-title">
+      <h2 class="visually-hidden" id="directory-title">Search mentors</h2>
+      <noscript><p class="script-message">Turn on JavaScript to search and view mentors.</p></noscript>
+
+      <form class="filter-panel" id="mentor-filters" role="search" aria-label="Mentors">
+        <div class="filter-fields">
+          <div class="filter-field">
+            <label for="mentor-search">Search by name or skill</label>
+            <input class="form-control" id="mentor-search" type="search" autocomplete="off">
+          </div>
+          <div class="filter-field">
+            <label for="university-filter">University</label>
+            <select class="form-control" id="university-filter">
+              <option value="">All universities</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="language-filter">Language</label>
+            <select class="form-control" id="language-filter">
+              <option value="">All languages</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-chips" id="field-filters" role="group" aria-label="Career field">
+          <button class="filter-chip" type="button" data-field="" aria-pressed="true"><span data-icon="check"></span>All fields</button>
+          <button class="filter-chip" type="button" data-field="Technology" aria-pressed="false"><span data-icon="check"></span>Technology</button>
+          <button class="filter-chip" type="button" data-field="Business" aria-pressed="false"><span data-icon="check"></span>Business</button>
+          <button class="filter-chip" type="button" data-field="Engineering" aria-pressed="false"><span data-icon="check"></span>Engineering</button>
+          <button class="filter-chip" type="button" data-field="Health" aria-pressed="false"><span data-icon="check"></span>Health</button>
+          <button class="filter-chip" type="button" data-field="Law" aria-pressed="false"><span data-icon="check"></span>Law</button>
+          <button class="filter-chip" type="button" data-field="Creative" aria-pressed="false"><span data-icon="check"></span>Creative</button>
+          <button class="filter-chip" type="button" data-field="Education" aria-pressed="false"><span data-icon="check"></span>Education</button>
+        </div>
+      </form>
+
+      <div class="results-bar">
+        <p class="result-count" id="result-count" aria-live="polite" aria-atomic="true"></p>
+        <button class="button clear-filters" id="clear-filters" type="button" hidden>Clear filters</button>
+      </div>
+
+      <div class="results" id="results">
+        <ul class="mentor-grid" id="mentor-grid"></ul>
+        <div class="no-results" id="no-results" hidden>
+          <span data-icon="search"></span>
+          <h3>No mentors found</h3>
+          <p>Try another word or clear your filters.</p>
+          <button class="button button-primary clear-filters" type="button">Clear filters</button>
+        </div>
+      </div>
+
+      <div class="people-panels">
+        <section class="people-panel" aria-labelledby="saved-title">
+          <h2 id="saved-title">Saved mentors</h2>
+          <ul class="people-list" id="saved-mentors"></ul>
+          <p class="people-empty" id="saved-empty">Select the heart on a mentor card to save them here.</p>
+        </section>
+        <section class="people-panel" aria-labelledby="recent-title">
+          <h2 id="recent-title">Recently viewed</h2>
+          <ul class="people-list" id="recent-mentors"></ul>
+          <p class="people-empty" id="recent-empty">Profiles you open will appear here.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40">MentorBridge</a>
+        <p class="footer-tagline">Learn from Experience. Grow with Guidance.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h2 class="footer-heading">Students</h2>
+          <ul>
+            <li><a class="footer-link" href="mentors.html">Find a Mentor</a></li>
+            <li><a class="footer-link" href="how-it-works.html">How It Works</a></li>
+            <li><a class="footer-link" href="request.html">Request Mentorship</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Volunteers</h2>
+          <ul>
+            <li><a class="footer-link" href="become-mentor.html">Become a Mentor</a></li>
+            <li><a class="footer-link" href="index.html">Home</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-name">
+    <div class="profile-header">
+      <img class="profile-photo" id="profile-photo" src="images/mentors/amara.svg" alt="" width="136" height="136">
+      <div class="profile-title">
+        <h2 id="profile-name" tabindex="-1">Mentor profile</h2>
+        <p class="lead-text" id="profile-role"></p>
+      </div>
+      <button class="icon-button profile-close" type="button" aria-label="Close profile"><span data-icon="close"></span></button>
+    </div>
+    <p class="lead-text" id="profile-bio"></p>
+    <div class="profile-columns">
+      <section>
+        <h3>Can help with</h3>
+        <ul class="detail-list" id="profile-skills"></ul>
+      </section>
+      <section>
+        <h3 id="profile-about-title">About this mentor</h3>
+        <ul class="detail-list" id="profile-about"></ul>
+      </section>
+    </div>
+    <div class="button-row">
+      <a class="button button-primary" id="profile-request" href="request.html">Request mentorship <span data-icon="arrow-right"></span></a>
+      <button class="button profile-close" type="button">Back to mentors</button>
+    </div>
+  </dialog>
+
+  <script src="lib/jquery-3.7.1.min.js"></script>
+  <script src="js/data/icons.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/data/mentors.js"></script>
+  <script src="js/mentor-cards.js"></script>
+  <script src="js/mentors.js"></script>
+</body>
+</html>
