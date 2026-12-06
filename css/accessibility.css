@@ -1,0 +1,113 @@
+/*
+ * accessibility.css
+ * Purpose: site-wide accessibility features. Loaded last on every page:
+ * skip link, focus styles, dark mode, reduced motion.
+ */
+
+/* ---------- Text for screen readers only ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-brand);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Keyboard focus ---------- */
+:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 3px;
+}
+
+/* White rings are easier to see on the dark areas. */
+.site-footer :focus-visible,
+.story-carousel :focus-visible {
+  outline-color: var(--text-inverse);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: #0d1b1c;
+  --bg-surface: #142728;
+  --bg-subtle: #1a3233;
+  --bg-tint: #203d3e;
+  --bg-warm: #3a2f1b;
+  --bg-inverse: #0f3a3c;
+
+  --text-primary: #f1f7f6;
+  --text-secondary: #b9cccb;
+  --text-brand: #7fd8cf;
+
+  --action-primary: #62c7be;
+  --action-primary-hover: #93e0d9;
+  --action-on-primary: #06201f;
+
+  --border-default: #33504f;
+  --border-input: #86a3a2;
+  --border-brand: #7fd8cf;
+  --border-focus: #9cc5ff;
+
+  --status-error: #ffa69e;
+  --status-error-bg: #3d1f1d;
+  --status-success: #8be3ab;
+  --status-success-bg: #153624;
+  --status-pending: #f8cf8b;
+  --status-pending-bg: #3a2f1b;
+
+  --illo-sky: #102c30;
+  --illo-water: #14595b;
+  --illo-bridge: #b5ddd7;
+  --page-background: url("../images/background-dark.svg");
+  --select-arrow: url("../images/chevron-dark.svg");
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Windows high contrast mode ---------- */
+@media (forced-colors: active) {
+  .filter-chip[aria-pressed="true"],
+  .nav-link[aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}
