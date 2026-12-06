@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request Mentorship | MentorBridge</title>
+  <meta name="description" content="Ask a volunteer mentor for help and follow your request.">
+  <link rel="icon" href="images/favicon.ico" sizes="48x48">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="main-bar">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40">MentorBridge</a>
+      <button class="icon-button menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-open-icon" data-icon="menu"></span>
+        <span class="menu-close-icon" data-icon="close"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="mentors.html">Find a Mentor</a></li>
+          <li><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+          <li><a class="nav-link" href="request.html" aria-current="page">Request Mentorship</a></li>
+          <li><a class="nav-link" href="become-mentor.html">Become a Mentor</a></li>
+        </ul>
+      </nav>
+      <button class="icon-button theme-button" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span class="theme-moon" data-icon="moon"></span>
+        <span class="theme-sun" data-icon="sun"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-banner">
+      <h1>Request mentorship</h1>
+      <p class="lead-text">Tell your mentor what you would like help with.</p>
+    </section>
+
+    <div class="section form-layout">
+      <section class="form-card" aria-labelledby="form-title">
+        <h2 id="form-title">Your request</h2>
+        <p class="form-intro">All fields are required.</p>
+        <noscript><p class="script-message">Turn on JavaScript to use this form.</p></noscript>
+
+        <div class="success-message" id="success-message" role="status" tabindex="-1" hidden>
+          <span data-icon="check"></span>
+          <div>
+            <h3>Request saved</h3>
+            <p id="success-text"></p>
+            <a href="#status-title">View My Requests</a>
+          </div>
+        </div>
+
+        <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+          <span data-icon="alert"></span>
+          <div>
+            <h3 id="error-summary-title">There is a problem</h3>
+            <ul id="error-summary-list"></ul>
+          </div>
+        </div>
+
+        <form class="form-fields" id="request-form">
+          <div class="form-field">
+            <label for="name">Full name <span class="field-check" data-icon="check"></span></label>
+            <input type="text" class="form-control" id="name" name="name" aria-describedby="name-error" autocomplete="name" required>
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="email">Email <span class="field-check" data-icon="check"></span></label>
+            <input type="email" class="form-control" id="email" name="email" aria-describedby="email-hint email-error" autocomplete="email" required>
+            <p class="field-hint" id="email-hint">For example, name@example.com</p>
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="university">University <span class="field-check" data-icon="check"></span></label>
+            <select class="form-control" id="university" name="university" aria-describedby="university-error" required>
+              <option value="">Select a university</option>
+              <option>Cardiff University</option>
+              <option>Ulster University</option>
+              <option>University of Birmingham</option>
+              <option>University of Bristol</option>
+              <option>University of Edinburgh</option>
+              <option>University of Glasgow</option>
+              <option>University of Leeds</option>
+              <option>University of Manchester</option>
+              <option>University of Sheffield</option>
+              <option>Another UK university</option>
+            </select>
+            <p class="field-error" id="university-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="course">Course <span class="field-check" data-icon="check"></span></label>
+            <input type="text" class="form-control" id="course" name="course" aria-describedby="course-error" required>
+            <p class="field-error" id="course-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="year">Year of study <span class="field-check" data-icon="check"></span></label>
+            <select class="form-control" id="year" name="year" aria-describedby="year-error" required>
+              <option value="">Select a year</option>
+              <option>Foundation year</option>
+              <option>First year</option>
+              <option>Second year</option>
+              <option>Third year</option>
+              <option>Fourth year</option>
+              <option>Master’s degree</option>
+              <option>PhD</option>
+            </select>
+            <p class="field-error" id="year-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="mentor">Mentor <span class="field-check" data-icon="check"></span></label>
+            <select class="form-control" id="mentor" name="mentor" aria-describedby="mentor-error" required>
+              <option value="">Select a mentor</option>
+            </select>
+            <p class="field-error" id="mentor-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="topic">Topic <span class="field-check" data-icon="check"></span></label>
+            <select class="form-control" id="topic" name="topic" aria-describedby="topic-error" required>
+              <option value="">Select a topic</option>
+              <option>CVs and applications</option>
+              <option>Interview practice</option>
+              <option>Placements</option>
+              <option>Career planning</option>
+              <option>Study skills</option>
+              <option>Settling in</option>
+            </select>
+            <p class="field-error" id="topic-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="contact">Preferred contact method <span class="field-check" data-icon="check"></span></label>
+            <select class="form-control" id="contact" name="contact" aria-describedby="contact-error" required>
+              <option value="">Select a method</option>
+              <option>Email</option>
+              <option>Video call</option>
+              <option>Online chat</option>
+            </select>
+            <p class="field-error" id="contact-error" hidden></p>
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="message">Message <span class="field-check" data-icon="check"></span></label>
+            <textarea class="form-control" id="message" name="message" aria-describedby="message-hint message-error" required rows="5"></textarea>
+            <p class="field-hint" id="message-hint">Write 30 to 500 characters. <span class="character-count">500 left.</span></p>
+            <p class="field-error" id="message-error" hidden></p>
+          </div>
+          <div class="form-field form-field-wide">
+            <label class="consent-label" for="consent">
+              <input class="consent-box" type="checkbox" id="consent" name="consent" aria-describedby="consent-error" required>
+              I agree to save this request in my browser for this demo.
+            </label>
+            <p class="field-error" id="consent-error" hidden></p>
+          </div>
+          <div class="form-field-wide">
+            <button class="button button-primary" id="submit-button" type="submit" disabled>Send request</button>
+          </div>
+        </form>
+        <p class="visually-hidden" id="form-announcement" aria-live="polite"></p>
+      </section>
+
+      <section class="status-panel" aria-labelledby="status-title">
+        <h2 id="status-title" tabindex="-1">My Requests</h2>
+        <p class="visually-hidden" id="status-announcement" aria-live="polite"></p>
+        <div class="status-empty" id="status-empty">
+          <h3>No requests yet</h3>
+          <p>Your request will appear here after you submit the form.</p>
+          <a class="button button-secondary" href="mentors.html">Browse mentors</a>
+        </div>
+        <ul class="status-list" id="request-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40">MentorBridge</a>
+        <p class="footer-tagline">Learn from Experience. Grow with Guidance.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h2 class="footer-heading">Students</h2>
+          <ul>
+            <li><a class="footer-link" href="mentors.html">Find a Mentor</a></li>
+            <li><a class="footer-link" href="how-it-works.html">How It Works</a></li>
+            <li><a class="footer-link" href="request.html">Request Mentorship</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Volunteers</h2>
+          <ul>
+            <li><a class="footer-link" href="become-mentor.html">Become a Mentor</a></li>
+            <li><a class="footer-link" href="index.html">Home</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="lib/jquery-3.7.1.min.js"></script>
+  <script src="js/data/icons.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/data/mentors.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/status-cards.js"></script>
+  <script src="js/request.js"></script>
+</body>
+</html>
